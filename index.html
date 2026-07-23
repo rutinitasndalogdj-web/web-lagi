@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>🌟 MultiFungsi Pro v2 · AI, Tools, Game, PDF, Gambar, Teks, Edukasi, Multimedia</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #818cf8;
+      --bg: #0b1120;
+      --card: rgba(20, 28, 45, 0.85);
+      --text: #f1f5f9;
+      --text2: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --pink: #ec4899;
+      --shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(145deg, #0b1120 0%, #1a1f35 50%, #0f172a 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 12px;
+      margin: 0;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1100px;
+      background: var(--card);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border-radius: 32px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 95vh;
+      transition: all 0.3s ease;
+    }
+
+    /* HEADER */
+    .app-header {
+      padding: 16px 24px;
+      background: rgba(0, 0, 0, 0.35);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      backdrop-filter: blur(12px);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.5px;
+    }
+    .logo i {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #6366f1, #ec4899, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShift 3s ease infinite;
+    }
+    @keyframes gradientShift {
+      0%, 100% { filter: hue-rotate(0deg); }
+      50% { filter: hue-rotate(20deg); }
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text2);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      font-size: 1rem;
+    }
+    .icon-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: scale(1.1);
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    }
+
+    /* NAVIGASI TAB */
+    .nav-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 10px 16px;
+      background: rgba(0, 0, 0, 0.45);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) transparent;
+    }
+    .nav-tabs::-webkit-scrollbar {
+      height: 4px;
+    }
+    .nav-tabs::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .nav-tabs::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 10px;
+    }
+    .nav-tab {
+      padding: 10px 18px;
+      border-radius: 25px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text2);
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+    }
+    .nav-tab i {
+      font-size: 0.95rem;
+    }
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+    .nav-tab.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.5);
+      font-weight: 600;
+    }
+
+    /* KONTEN UTAMA */
+    .main-content {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+    .tab-panel {
+      display: none;
+      animation: fadeSlideIn 0.35s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* GRID KARTU */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .card-header {
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      letter-spacing: -0.2px;
+    }
+    .card-header i {
+      color: var(--primary-light);
+      font-size: 1.2rem;
+    }
+    input,
+    textarea,
+    select {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border);
+      border-radius: 25px;
+      padding: 11px 16px;
+      color: white;
+      font-size: 0.9rem;
+      outline: none;
+      width: 100%;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+    }
+    textarea {
+      border-radius: 18px;
+      resize: vertical;
+      min-height: 70px;
+    }
+    button {
+      background: var(--primary);
+      border: none;
+      color: white;
+      padding: 11px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      white-space: nowrap;
+      font-size: 0.9rem;
+      letter-spacing: 0.2px;
+    }
+    button:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    button:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+      filter: grayscale(30%);
+    }
+    .result-box {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 16px;
+      padding: 12px 14px;
+      color: #e2e8f0;
+      font-size: 0.88rem;
+      max-height: 220px;
+      overflow-y: auto;
+      word-break: break-word;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    video,
+    audio,
+    img {
+      width: 100%;
+      border-radius: 14px;
+      margin-top: 6px;
+    }
+    a.dl-link {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 8px 18px;
+      border-radius: 22px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 6px;
+      transition: all 0.2s;
+    }
+    a.dl-link:hover {
+      background: var(--primary-dark);
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.5);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .app-header {
+        padding: 12px 16px;
+      }
+      .logo {
+        font-size: 1.2rem;
+      }
+      .nav-tab {
+        padding: 8px 12px;
+        font-size: 0.75rem;
+      }
+      .main-content {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container" id="screenshotTarget">
+    <!-- HEADER -->
+    <div class="app-header">
+      <div class="logo">
+        <i class="fas fa-cubes"></i> MultiFungsi Pro v2
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="screenshotPageBtn" title="Screenshot halaman"><i class="fas fa-camera"></i></button>
+        <button class="icon-btn" id="themeToggleBtn" title="Ganti warna tema"><i class="fas fa-palette"></i></button>
+        <button class="icon-btn" id="refreshAppBtn" title="Segarkan aplikasi"><i class="fas fa-sync-alt"></i></button>
+      </div>
+    </div>
+
+    <!-- NAVIGASI TAB -->
+    <nav class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-tab="beranda"><i class="fas fa-home"></i> Beranda</button>
+      <button class="nav-tab" data-tab="ai"><i class="fas fa-robot"></i> AI</button>
+      <button class="nav-tab" data-tab="tools"><i class="fas fa-tools"></i> Tools</button>
+      <button class="nav-tab" data-tab="game"><i class="fas fa-gamepad"></i> Game</button>
+      <button class="nav-tab" data-tab="pdf"><i class="fas fa-file-pdf"></i> PDF</button>
+      <button class="nav-tab" data-tab="gambar"><i class="fas fa-image"></i> Gambar</button>
+      <button class="nav-tab" data-tab="teks"><i class="fas fa-font"></i> Teks</button>
+      <button class="nav-tab" data-tab="edukasi"><i class="fas fa-graduation-cap"></i> Edukasi</button>
+      <button class="nav-tab" data-tab="multimedia"><i class="fas fa-play-circle"></i> Multimedia</button>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <main class="main-content">
+      <!-- BERANDA -->
+      <div class="tab-panel active" id="panel-beranda">
+        <h2 style="color:var(--text); margin-bottom:8px;">👋 Selamat Datang!</h2>
+        <p style="color:var(--text2); margin-bottom:20px;">Aplikasi all-in-one dengan AI, tools, game, PDF, gambar, teks, edukasi, dan multimedia. Semua fitur berjalan lancar.</p>
+        <div class="grid">
+          <div class="card">
+            <div class="card-header"><i class="fab fa-tiktok"></i> TikTok Downloader</div>
+            <input type="text" id="tiktokUrlHome" placeholder="Tempel link TikTok di sini...">
+            <button id="downloadBtnHome"><i class="fas fa-download"></i> Download Video</button>
+            <div id="videoResultHome" class="result-box" style="display:none;"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><i class="fas fa-music"></i> Musik TikTok</div>
+            <input type="text" id="musicUrlHome" placeholder="Link TikTok untuk audio...">
+            <button id="playMusicBtnHome"><i class="fas fa-play"></i> Putar Audio</button>
+            <audio controls id="audioPlayerHome" style="display:none; width:100%;"></audio>
+          </div>
+          <div class="card">
+            <div class="card-header"><i class="fas fa-calculator"></i> Kalkulator Cepat</div>
+            <input type="text" id="calcDisplay" placeholder="0" readonly style="text-align:right; font-size:1.4rem; font-weight:bold;">
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;" id="calcButtons"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI -->
+      <div class="tab-panel" id="panel-ai">
+        <div class="grid">
+          <div class="card">
+            <div class="card-header"><i class="fas fa-comments"></i> AI Chatbot</div>
+            <div class="result-box" id="chatWindow" style="height:200px; display:flex; flex-direction:column; gap:6px;">
+              <div style="color:var(--text2);">🤖 Halo! Aku AI chatbot. Tanyakan apa saja ya!</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="chatInput" placeholder="Ketik pesanmu...">
+              <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><i class="fas fa-code"></i> AI Code Generator</div>
+            <textarea id="codePrompt" rows="2" placeholder="Contoh: Buat fungsi sorting Python..."></textarea>
+            <button id="genCodeBtn"><i class="fas fa-wand-magic-sparkles"></i> Generate Kode</button>
+            <div id="codeOutput" class="result-box" style="display:none; font-family:'Courier New', monospace; white-space:pre-wrap;"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><i class="fas fa-language"></i> AI Translator (EN↔ID)</div>
+            <input type="text" id="translateInput" placeholder="Kata atau kalimat...">
+            <button id="translateBtn"><i class="fas fa-globe"></i> Terjemahkan</button>
+            <div id="translateResult" class="result-box" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOOLS -->
+      <div class="tab-panel" id="panel-tools">
+        <div class="grid">
+          <div class="card">
+            <div class="card-header"><i class="fas fa-calculator"></i> Kalkulator Ilmiah</div>
+            <input type="text" id="calcDisplay2" placeholder="0" readonly style="text-align:right; font-size:1.4rem; font-weight:bold;">
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;" id="calcButtons2"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><i class="fas fa-qrcode"></i> QR Code Generator</div>
+            <input type="text" id="qrText" placeholder="Masukkan teks atau link...">
+            <button id="genQrBtn"><i class="fas fa-qrcode"></i> Buat QR Code</button>
+            <div id="qrResult" style="text-align:center; margin-top:8px;"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><i class="fas fa-stopwatch"></i> Stopwatch</div>
+            <div style="font-size:2.5rem; text-align:center; color:white; font-weight:bold; font-family:monospace;" id="stopwatchDisplay">00:00:00</div>
+            <div style="display:flex; gap:8px; justify-content:center;">
+              <button id="startStopBtn"><i class="fas fa-play"></i> Mulai</button>
+              <button id="resetStopBtn"><i class="fas fa-undo"></i> Reset</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><i class="fas fa-link"></i> URL Shortener</div>
+            <input type="text" id="longUrl" placeholder="Tempel URL panjang...">
+            <button id="shortenBtn"><i class="fas fa-cut"></i> Pendekkan URL</button>
+            <div id="shortUrlResult" class="result-box" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME -->
+      <div class="tab-panel" id="panel-game">
+        <div class="grid">
+          <div class="card">
+            <div class="card-header"><i class="fas fa-dice"></i> Tebak Angka (1-100)</div>
+            <p style="color:var(--text2); font-size:0.85rem;">Tebak angka rahasia, dapatkan petunjuk!</p>
+            <input type="number" id="guessInput" placeholder="Masukkan tebakan..." min="1" max="100">
+            <button id="guessBtn"><i class="fas fa-question-circle"></i> Tebak</button>
+            <div id="guessResult" class="result-box">🎯 Silakan tebak angka antara 1-100.</div>
+            <button id="newGameBtn" style="background:var(--accent);"><i class="fas fa-redo"></i> Game Baru</button>
+          </div>
+          <div class="card">
+            <div class="card-header"><i class="fas fa-hand-rock"></i> Batu Gunting Kertas</div>
+            <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+              <button class="rps-btn" data-rps="batu" style="font-size:1.5rem;">🪨 Batu</button>
+              <button class="rps-btn" data-rps="gunting" style="font-size:1.5rem;">✂️ Gunting</button>
+              <button class="rps-btn" data-rps="kertas" style="font-size:1.5rem;">📄 Kertas</button>
+            </div>
+            <div id="rpsResult" class="result-box">🤖 Pilih tanganmu untuk bermain!</div>
+          </div>
+          <div class="card">
+            <div class="card-header"><i class="fas fa-memory"></i> Memori Warna</div>
+            <p style="color:var(--text2);">Lihat urutan warna dan ulangi. (Segera hadir)</p>
+            <button disabled><i class="fas fa-hourglass-half"></i> Coming Soon</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PDF -->
+      <div class="tab-panel" id="panel-pdf">
+        <div class="grid">
+          <div class="card">
+            <div class="card-header"><i class="fas fa-file-pdf"></i> PDF Viewer</div>
+            <input type="file" id="pdfFileInput" accept=".pdf">
+            <button id="viewPdfBtn"><i class="fas fa-eye"></i> Lihat PDF</button>
+            <div id="pdfPreview" class="result-box" style="min-height:150px; background:white; color:#333;">📄 Pilih file PDF untuk melihat preview.</div>
+          </div>
+          <div class="card">
+            <div class="card-header"><i class="fas fa-file-export"></i> Buat PDF dari Teks</div>
+            <textarea id="pdfTextInput" rows="3" placeholder="Tulis teks untuk dibuat PDF..."></textarea>
+            <button id="createPdfBtn"><i class="fas fa-file-pdf"></i> Buat PDF</button>
+          </div>
+          <div class="card">
+            <div class="card-header"><i class="fas fa-info-circle"></i> Tips PDF</div>
+            <p style="color:var(--text2); font-size:0.9rem;">• Gunakan file PDF lokal untuk preview.<br>• Teks akan dikonversi ke PDF sederhana.<br>• Untuk edit lanjutan butuh backend.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAMBAR -->
+      <div class="tab-panel" id="panel-gambar">
+        <div class="grid">
+          <div class="card">
+            <div class="card-header"><i class="fas fa-image"></i> Placeholder Generator</div>
+            <div style="display:flex; gap:8px;">
+              <input type="number" id="imgWidth" placeholder="Lebar" value="400">
+              <input type="number" id="imgHeight" placeholder="Tinggi" value="300">
+            </div>
+            <button id="genPlaceholderBtn"><i class="fas fa-magic"></i> Buat Gambar</button>
+            <img id="placeholderImg" style="display:none; max-width:100%; border-radius:12px; margin-top:8px;" alt="Placeholder">
+          </div>
+          <div class="card">
+            <div class="card-header"><i class="fas fa-camera"></i> Screenshot Area</div>
+            <button id="screenshotAreaBtn"><i class="fas fa-image"></i> Ambil Screenshot</button>
+            <img id="screenshotImg" style="display:none; max-width:100%; border-radius:12px; margin-top:8px;" alt="Screenshot">
+            <a id="downloadScreenshotLink" href="#" download="screenshot.png" style="display:none;" class="dl-link">💾 Unduh Screenshot</a>
+          </div>
+          <div class="card">
+            <div class="card-header"><i class="fas fa-palette"></i> Color Picker</div>
+            <input type="color" id="colorPicker" value="#6366f1" style="height:80px; cursor:pointer;">
+            <div id="colorInfo" style="color:white; font-weight:bold; text-align:center;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEKS -->
+      <div class="tab-panel" id="panel-teks">
+        <div class="grid">
+          <div class="card">
+            <div class="card-header"><i class="fas fa-font"></i> Text Converter</div>
+            <textarea id="textCaseInput" rows="2" placeholder="Tulis teks di sini..."></textarea>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="upperBtn">UPPERCASE</button>
+              <button 
